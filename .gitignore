@@ -1,0 +1,4 @@
+node_modules/
+mcpb/node_modules/
+mcpb/*.mcpb
+.env

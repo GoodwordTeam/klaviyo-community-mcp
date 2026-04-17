@@ -1,0 +1,13 @@
+{
+  "name": "klaviyo-community-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Klaviyo Community MCP server for Claude Desktop",
+  "main": "server/index.js",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "axios": "^1.6.2",
+    "zod": "^3.22.4"
+  }
+}

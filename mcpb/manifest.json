@@ -1,0 +1,87 @@
+{
+  "manifest_version": "0.3",
+  "name": "KlaviyoCommunity",
+  "display_name": "Klaviyo (Community)",
+  "version": "1.0.0",
+  "description": "Community-supported Klaviyo API integration — manage profiles, lists, campaigns, flows, templates, segments, metrics, catalogs, and data privacy.",
+  "author": {
+    "name": "Klaviyo Community"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"],
+      "env": {
+        "KLAVIYO_API_KEY": "${user_config.api_key}"
+      }
+    }
+  },
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "Klaviyo Private API Key",
+      "description": "Your Klaviyo private API key. Generate one at Settings > API Keys in your Klaviyo account.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "tools": [
+    { "name": "get_profiles", "description": "Get a list of profiles with optional filtering" },
+    { "name": "get_profile", "description": "Get a specific profile by ID" },
+    { "name": "create_profile", "description": "Create a new profile" },
+    { "name": "update_profile", "description": "Update an existing profile" },
+    { "name": "delete_profile", "description": "Delete a profile" },
+    { "name": "get_lists", "description": "Get all lists" },
+    { "name": "get_list", "description": "Get a specific list by ID" },
+    { "name": "create_list", "description": "Create a new list" },
+    { "name": "update_list", "description": "Update an existing list" },
+    { "name": "delete_list", "description": "Delete a list" },
+    { "name": "get_list_profiles", "description": "Get profiles in a list" },
+    { "name": "add_profiles_to_list", "description": "Add profiles to a list" },
+    { "name": "remove_profiles_from_list", "description": "Remove profiles from a list" },
+    { "name": "get_events", "description": "Get a list of events with optional filtering" },
+    { "name": "get_event", "description": "Get a specific event by ID" },
+    { "name": "create_event", "description": "Create a new event" },
+    { "name": "get_campaigns", "description": "Get a list of campaigns with optional filtering" },
+    { "name": "get_campaign", "description": "Get a specific campaign by ID" },
+    { "name": "create_campaign", "description": "Create a new campaign" },
+    { "name": "update_campaign", "description": "Update an existing campaign" },
+    { "name": "delete_campaign", "description": "Delete a campaign" },
+    { "name": "send_campaign", "description": "Send a campaign" },
+    { "name": "get_flows", "description": "Get a list of flows with optional filtering" },
+    { "name": "get_flow", "description": "Get a specific flow by ID" },
+    { "name": "update_flow_status", "description": "Update the status of a flow" },
+    { "name": "get_templates", "description": "Get a list of templates with optional filtering" },
+    { "name": "get_template", "description": "Get a specific template by ID" },
+    { "name": "create_template", "description": "Create a new template" },
+    { "name": "update_template", "description": "Update an existing template" },
+    { "name": "delete_template", "description": "Delete a template" },
+    { "name": "clone_template", "description": "Clone an existing template" },
+    { "name": "render_template", "description": "Render a template with context variables" },
+    { "name": "get_segments", "description": "Get a list of segments with optional filtering" },
+    { "name": "get_segment", "description": "Get a specific segment by ID" },
+    { "name": "get_metrics", "description": "Get a list of metrics with optional filtering" },
+    { "name": "get_metric", "description": "Get a specific metric by ID" },
+    { "name": "get_metric_aggregate", "description": "Get aggregate data for a metric" },
+    { "name": "get_metric_timeline", "description": "Get timeline data for a metric" },
+    { "name": "get_catalogs", "description": "Get a list of catalogs" },
+    { "name": "get_catalog", "description": "Get a specific catalog by ID" },
+    { "name": "get_catalog_items", "description": "Get items in a catalog" },
+    { "name": "get_catalog_item", "description": "Get a specific item in a catalog" },
+    { "name": "create_catalog_item", "description": "Create a new item in a catalog" },
+    { "name": "update_catalog_item", "description": "Update an existing item in a catalog" },
+    { "name": "delete_catalog_item", "description": "Delete an item from a catalog" },
+    { "name": "create_deletion_request", "description": "Create a new data deletion request" },
+    { "name": "get_deletion_requests", "description": "Get a list of data deletion requests" },
+    { "name": "get_deletion_request", "description": "Get a specific data deletion request by ID" }
+  ],
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}
